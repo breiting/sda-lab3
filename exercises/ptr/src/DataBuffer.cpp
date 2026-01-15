@@ -4,12 +4,12 @@
 
 DataBuffer::DataBuffer(size_t size) : m_Size(size), m_Data(nullptr) {
     if (m_Size > 0) {
-        // TODO: allocate memory
+        m_Data = new int[m_Size];
     }
 }
 
 DataBuffer::~DataBuffer() {
-    // TODO: delete memory
+    delete[] m_Data;
 }
 
 size_t DataBuffer::Size() const {
@@ -23,16 +23,20 @@ int *DataBuffer::Data() {
 // ------------------------------------------------------------------
 
 std::unique_ptr<DataBuffer> CreateBuffer(size_t size) {
-    // TODO: return a unique_ptr allocated buffer
+    return std::make_unique<DataBuffer>(size);
 }
 
 int ProcessBuffer(size_t size) {
-    // TODO: create a buffer
     auto buffer = CreateBuffer(size);
 
-    // TODO: check if size is 0, if so return 0
+    if (size == 0) {
+        // Early return: buffer is destroyed automatically
+        return 0;
+    }
 
-    // TODO: assign index to buffer elements
+    for (size_t i = 0; i < buffer->Size(); ++i) {
+        buffer->Data()[i] = static_cast<int>(i);
+    }
 
-    // TODO: return buffer size
+    return static_cast<int>(buffer->Size());
 }
